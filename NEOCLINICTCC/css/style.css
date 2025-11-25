@@ -1,0 +1,751 @@
+:root{
+  --blue-900: #0b2540; /* azul escuro principal */
+  --blue-700: #0e3b66;
+  --accent: #0b2540; /* leve contraste se quiser */
+  --white: #ffffff;
+  --muted: #6b7280;
+  --radius: 10px;
+  --container: 1100px;
+  --gap: 20px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color:var(--blue-900);
+  background:#fff;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* container */
+.container{
+  max-width:var(--container);
+  margin:0 auto;
+  padding:0 18px;
+}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:60;
+  background:var(--white);
+  border-bottom:1px solid rgba(11,37,64,0.06);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:14px 0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  text-decoration:none;
+  color:var(--blue-900);
+}
+.brand-img{width:44px;height:auto}
+.brand-text{font-weight:700;font-size:1.1rem}
+
+/* Nav */
+.nav{display:flex}
+.nav-list{display:flex;gap:18px;align-items:center;margin:0;padding:0;list-style:none}
+.nav-list a{color:var(--blue-900);text-decoration:none;font-weight:500;padding:8px 6px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.btn-primary{background:var(--accent);color:var(--white)}
+.btn-secondary{background:transparent;border:2px solid rgba(255,255,255,0.2);color:var(--white)}
+.btn-outline{border:2px solid var(--blue-700);color:var(--blue-700);background:transparent;padding:8px 12px}
+
+/* Mobile nav toggle */
+.nav-toggle{
+  display:none;
+  background:none;border:0;padding:8px;cursor:pointer;
+}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--blue-900);margin:4px 0;border-radius:2px}
+
+/* HERO */
+.hero{
+  position:relative;
+  background-size:cover;
+  background-position:center;
+  color:var(--white);
+  padding:70px 0;
+}
+.hero-overlay{
+  position:absolute;inset:0;background:linear-gradient(90deg, rgba(11,37,64,0.85) 0%, rgba(14,59,102,0.55) 60%);
+}
+.hero-inner{position:relative;display:flex;gap:30px;align-items:center;padding:40px 0}
+.hero-content{flex:1;z-index:2}
+.eyebrow{font-weight:600;margin:0 0 8px;color:rgba(255,255,255,0.9)}
+h1{font-size:2.2rem;margin:0 0 10px;line-height:1.05}
+h1 span{color:var(--accent)}
+.lead{color:rgba(255,255,255,0.9);margin-bottom:18px}
+.hero-ctas{display:flex;gap:12px}
+.hero-visual{width:360px;position:relative;z-index:2}
+.hero-visual img{width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(3,10,30,0.3)}
+.price-badge{position:absolute;right:18px;top:10px;background:rgba(255,255,255,0.08);color:var(--white);padding:12px 16px;border-radius:8px;font-weight:700}
+
+/* Sections */
+.section{padding:64px 0}
+.section-dark{background:#f4f7fb}
+
+/* grids */
+.section-grid{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.benefits-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border-radius:12px;padding:20px;box-shadow:0 6px 18px rgba(11,37,64,0.06);text-align:center}
+
+/* Forms */
+.form-agendamento .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.form-agendamento label{display:block;font-size:0.9rem}
+.form-agendamento input, .form-agendamento select, .form-contact input, .form-contact textarea{
+  width:100%;padding:10px;border-radius:8px;border:1px solid #e6e9ef;margin-top:6px;
+}
+.form-agendamento .full{grid-column:1/-1}
+.form-actions{margin-top:16px;display:flex;gap:10px}
+
+/* contact grid */
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+.contact-info{background:transparent;padding:12px}
+
+/* footer */
+.site-footer{background:var(--blue-900);color:var(--white);padding:28px 0}
+.footer-grid{display:flex;justify-content:space-between;gap:20px;align-items:center}
+.site-footer a{color:var(--white);text-decoration:none}
+
+/* utilities */
+.center{text-align:center}
+.sm{width:36px}
+
+/* feedback */
+.feedback{margin-top:12px;color:var(--blue-700);font-weight:600}
+
+/* RESPONSIVE */
+@media (max-width:1024px){
+  .hero-inner{flex-direction:column;text-align:center}
+  .hero-visual{width:260px}
+  .section-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .benefits-grid{grid-template-columns:repeat(2,1fr)}
+  .plan-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (max-width:720px){
+  .nav{display:none}
+  .nav-toggle{display:block}
+  .nav.open{display:block;position:absolute;left:0;right:0;top:64px;background:var(--white);padding:12px;border-bottom:1px solid rgba(11,37,64,0.06)}
+  .nav-list{flex-direction:column;gap:8px}
+  h1{font-size:1.6rem}
+  .services-grid{grid-template-columns:1fr}
+  .benefits-grid{grid-template-columns:1fr}
+  .plan-grid{grid-template-columns:1fr}
+  .form-agendamento .form-grid{grid-template-columns:1fr}
+  .brand-text{display:none}
+  .hero-visual{width:200px}
+  .footer-grid{flex-direction:column;gap:12px;align-items:flex-start}
+}
+/* PÁGINAS DE LOGIN E CADASTRO */
+.auth-page {
+  background: var(--cinza);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-container {
+  background: var(--branco);
+  margin: 4rem auto;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  max-width: 400px;
+  text-align: center;
+}
+
+.role-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.5rem 0;
+}
+
+.role-btn {
+  flex: 1;
+  margin: 0 5px;
+  padding: 0.7rem;
+  background: var(--azul);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.role-btn:hover {
+  background: var(--azul-claro);
+}
+
+.hidden {
+  display: none;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 0.6rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+/* DASHBOARD */
+.dashboard-page {
+  display: flex;
+  min-height: 100vh;
+  background: var(--cinza);
+}
+
+.sidebar {
+  width: 230px;
+  background: var(--azul);
+  color: white;
+  padding: 1rem;
+}
+
+.sidebar .logo {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+
+.sidebar img {
+  height: 30px;
+  margin-right: 10px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 0.7rem;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  transition: 0.3s;
+}
+
+.sidebar li:hover, .sidebar li.active {
+  background: var(--azul-claro);
+}
+
+.dashboard {
+  flex: 1;
+  padding: 2rem;
+  background: white;
+  border-radius: 12px 0 0 12px;
+  margin: 1rem;
+}
+
+.secao {
+  display: none;
+}
+.secao.ativa {
+  display: block;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 0.6rem;
+  text-align: center;
+}
+
+.form-simples {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 400px;
+}
+
+textarea {
+  resize: none;
+  padding: 0.5rem;
+}
+/* HERO */
+.hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 20, 60, 0.65);
+}
+.hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* NOVO GRID DE ESPECIALIDADES */
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.specialty-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.specialty-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.specialty-card span {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(to top, rgba(0, 15, 40, 0.9), transparent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 0.8rem;
+}
+
+.specialty-card:hover img {
+  transform: scale(1.05);
+}
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.specialty-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.specialty-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: transform 0.3s ease;
+}
+
+.specialty-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5); /* fundo translúcido */
+  color: #fff;
+  text-align: center;
+  padding: 8px 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.specialty-card:hover img {
+  transform: scale(1.05); /* zoom leve ao passar o mouse */
+}
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('https://www.versatilis.com.br/wp-content/uploads/2024/04/responsabilidades-de-um-medico.png'); /* ⬅ coloque o nome da imagem enviada */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* escurece levemente a imagem para destacar o texto */
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+/* Centraliza o título e subtítulo */
+#planos h2,
+#planos p {
+  text-align: center;
+}
+
+/* Grid centralizado e responsivo */
+.plan-grid {
+  display: flex;
+  flex-wrap: wrap;            /* permite várias linhas */
+  justify-content: center;    /* centraliza horizontalmente */
+  align-items: center;        /* alinha verticalmente cards na mesma linha */
+  gap: 30px;                  /* espaço entre os cards */
+  margin-top: 30px;           /* espaço acima do grid */
+}
+
+/* Cards menores e centralizados */
+.plano-saude {
+  width: 160px;               /* largura do card */
+  text-align: center;         /* centraliza o conteúdo do card */
+  background: #fff;           /* fundo branco dos cards */
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+/* ====== SEÇÃO: ESPECIALIDADES MÉDICAS ====== */
+
+.section-dark {
+  background-color: #f8fafc;
+  padding: 60px 20px;
+}
+
+.center {
+  text-align: center;
+}
+
+.section-dark h2 {
+  color: #003366;
+  font-size: 2rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+/* GRID DE CARDS */
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  justify-items: center;
+  align-items: start;
+}
+
+/* CARD INDIVIDUAL */
+.specialty-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  padding: 20px;
+  width: 100%;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.specialty-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* IMAGEM */
+.specialty-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* TEXTO */
+.specialty-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #003366;
+}
+
+/* RESPONSIVO */
+@media (max-width: 600px) {
+  .specialty-card {
+    max-width: 180px;
+    padding: 15px;
+  }
+
+  .specialty-card img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .section-dark h2 {
+    font-size: 1.6rem;
+  }
+}
+/* ====== CADASTRO DE PACIENTES ====== */
+#cadastro {
+  padding: 60px 0;
+}
+
+#cadastro .subtext {
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+#formCadastro .form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+#formCadastro .form-grid .full {
+  grid-column: 1 / -1;
+}
+
+#formCadastro input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+#formCadastro .form-actions {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#cadastroFeedback {
+  margin-top: 15px;
+  font-weight: 600;
+}
+/* ======== SEÇÃO PLANOS ======== */
+.plan-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem; /* espaçamento maior */
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.plano-saude {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 2rem; /* aumentei o padding */
+  width: 200px; /* cards maiores */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plano-saude:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.plano-saude img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.plano-saude img {
+  transform: scale(1.1);
+}
+/* ====== BOTÕES GERAIS ====== */
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Botão principal */
+.btn-primary {
+  background-color: #103a64;
+  color: #ffffff;
+  border: 2px solid #103a64;
+}
+
+.btn-primary:hover {
+  background-color: #0d3155;
+  border-color: #0d3155;
+}
+
+/* Botão contornado (outline) */
+.btn-outline {
+  background-color: transparent;
+  color: #103a64;
+  border: 2px solid #103a64;
+}
+
+.btn-outline:hover {
+  background-color: #103a64;
+  color: #ffffff;
+}
+
+/* Botão secundário */
+.btn-secondary {
+  background-color: #ffffff;
+  color: #103a64;
+  border: 2px solid #103a64;
+}
+
+.btn-secondary:hover {
+  background-color: #103a64;
+  color: #ffffff;
+}
+
+/* Botões desabilitados */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* ====== FRASE DE DESTAQUE ====== */
+.qualquer-hora {
+  color: #103a64;        /* Azul escuro */
+  font-weight: 700;      /* Negrito para destaque */
+  font-size: 2rem;       /* Tamanho maior e visível */
+  text-align: center;    /* Centralizada na página */
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  letter-spacing: 1px;
+}
+/* ====== GRADE DE ESPECIALIDADES ====== */
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  justify-items: center;
+  padding: 2rem 0;
+}
+
+/* ====== CARD ====== */
+.specialty-card {
+  position: relative;
+  width: 240px;
+  height: 260px;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.specialty-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ====== IMAGEM ====== */
+.specialty-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* cobre o card inteiro */
+  transition: transform 0.5s ease;
+}
+
+.specialty-card:hover img {
+  transform: scale(1.05);
+}
+
+/* ====== NOME SOBREPOSTO ====== */
+.specialty-label {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: rgba(16, 58, 100, 0.7); /* faixa azul semi-transparente */
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 10px 0;
+  backdrop-filter: blur(3px);
+}
+/* Fundo azul escuro apenas para a seção de especialidades */
+#especialidades {
+  background-color: #103a64; /* azul escuro elegante */
+  padding: 60px 0;
+  color: #fff; /* texto branco para contraste */
+}
+
+/* Título centralizado e destacado */
+#especialidades h2 {
+  color: #fff;
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+/* Cartões dentro da seção */
+#especialidades .card {
+  background-color: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+#especialidades .card:hover {
+  transform: translateY(-5px);
+}
+.btn-voltar {
+  display: inline-block;
+  margin: 20px 0;
+  padding: 6px 14px;
+  font-size: 14px;
+  color: #333;
+  background-color: #f1f1f1;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-voltar:hover {
+  background-color: #e0e0e0;
+  color: #000;
+}
+

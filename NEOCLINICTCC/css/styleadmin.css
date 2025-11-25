@@ -1,0 +1,263 @@
+/* ======== VARIÁVEIS ======== */
+:root {
+  --azul: #0b2540;
+  --azul-claro: #2d4a72;
+  --verde: #00bfa5;
+  --cinza-fundo: #f4f6fa;
+  --branco: #fff;
+  --cinza: #e3e8f0;
+  --fonte: "Inter", sans-serif;
+  --radius: 10px;
+  --transicao: 0.3s ease;
+}
+
+/* ======== LAYOUT GERAL ======== */
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  background: var(--cinza-fundo);
+  font-family: var(--fonte);
+  color: var(--azul);
+}
+
+/* ======== SIDEBAR ======== */
+.sidebar {
+  width: 250px;
+  background: var(--azul);
+  color: var(--branco);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar .logo {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.sidebar .logo img {
+  width: 55px;
+  height: 55px;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.painel-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.menu ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+
+.menu li {
+  padding: 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transicao);
+  font-weight: 500;
+  text-align: left;
+}
+
+.menu li:hover,
+.menu li.active {
+  background: var(--verde);
+  color: var(--azul);
+}
+
+.menu a.sair {
+  color: var(--branco);
+  text-decoration: none;
+  display: block;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: #d62d2d;
+  text-align: center;
+  margin-top: 1rem;
+  transition: var(--transicao);
+}
+
+.menu a.sair:hover {
+  background: #a61f1f;
+}
+
+/* ======== CONTEÚDO PRINCIPAL ======== */
+main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0;
+}
+
+/* ======== BOTÕES ======== */
+.btn {
+  background: var(--azul);
+  color: var(--branco);
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transicao);
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--azul-claro);
+}
+
+.btn-add {
+  background: var(--verde);
+}
+
+.btn-add:hover {
+  opacity: 0.9;
+}
+
+.btn-small {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+/* ======== SEÇÕES ======== */
+.secao {
+  display: none;
+  animation: fadeIn 0.3s ease;
+}
+.secao.ativa {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======== CARDS ======== */
+.card {
+  background: var(--branco);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+/* ======== TABELAS ======== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 0.8rem;
+  border-bottom: 1px solid var(--cinza);
+}
+
+th {
+  background: var(--azul);
+  color: var(--branco);
+  text-align: left;
+}
+
+tr:hover {
+  background: #f1f7ff;
+}
+
+/* ======== RELATÓRIOS ======== */
+.relatorios .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.relatorios .box {
+  background: var(--cinza-fundo);
+  border-radius: var(--radius);
+  text-align: center;
+  padding: 1.2rem;
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.relatorios .box h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--azul-claro);
+}
+
+.relatorios .box p {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* ======== RESPONSIVO ======== */
+@media (max-width: 900px) {
+  .sidebar {
+    display: none;
+  }
+  main {
+    padding: 1rem;
+  }
+  .admin-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+}
+/* ======== LISTAS NOS RELATÓRIOS ======== */
+.lista-relatorio {
+  list-style: none;
+  padding: 0.4rem 0 0 0;
+  margin: 0;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.lista-relatorio li {
+  background: #ffffff;
+  margin: 4px 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: 0.3s;
+}
+
+.lista-relatorio li:hover {
+  background: #e9f3ff;
+}
+
+/* Scroll suave e discreto */
+.lista-relatorio::-webkit-scrollbar {
+  width: 6px;
+}
+
+.lista-relatorio::-webkit-scrollbar-thumb {
+  background: #bfc8d8;
+  border-radius: 10px;
+}
+
